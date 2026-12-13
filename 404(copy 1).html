@@ -1,0 +1,253 @@
+
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+    <title>404 – Page Not Found</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- GitHub Pages project root -->
+    <base href="/website.github.io/">
+
+    <!-- Main website stylesheet -->
+    <link rel="stylesheet" href="assets/css/main.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="images/favicon/favicon.svg" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body.error-page {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            font-family: 'Red Hat Display', sans-serif;
+        }
+
+        /* Central background panel */
+        .error-panel {
+            position: relative;
+            width: min(88vw, 1100px);
+            aspect-ratio: 2068 / 1061;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error-background {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            z-index: 0;
+        }
+
+        /* 404 content above the background */
+        .error-container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
+            transform: translateY(-1%);
+        }
+
+        .error-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2vw;
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* White 404 numbers */
+        .error-number {
+            font-size: clamp(100px, 15vw, 190px);
+            line-height: 0.85;
+            font-weight: 450;
+            color: #ffffff;
+        }
+
+        /* Logo used as the zero */
+        .error-logo {
+            width: clamp(75px, 12vw, 160px);
+            height: clamp(75px, 12vw, 160px);
+            object-fit: contain;
+            transition: filter 0.35s ease;
+            filter: brightness(100);
+        }
+
+        /* Supporting sentence */
+        .error-message {
+            margin-top: 30px;
+            font-size: clamp(16px, 1.5vw, 20px);
+            font-weight: 400;
+            color: #ffffff;
+        }
+
+        /* Navigation outside the SVG */
+        .error-navigation {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 4vw;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 2;
+        }
+
+        .error-navigation a {
+            color: var(--color-blue, rgb(46, 108, 181));
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        .error-navigation a:hover {
+            color: #000000;
+        }
+
+        .navigation-arrow {
+            display: inline-block;
+            transition: transform 0.25s ease;
+        }
+
+        .back-home:hover .navigation-arrow {
+            transform: translateX(-4px);
+        }
+
+        .back-last:hover .navigation-arrow {
+            transform: translateX(4px);
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 600px) {
+            .error-panel {
+                width: 94vw;
+            }
+
+            .error-container {
+                padding: 10px;
+            }
+
+            .error-link {
+                gap: 8px;
+            }
+
+            .error-number {
+                font-size: 20vw;
+            }
+
+            .error-logo {
+                width: 19vw;
+                height: 19vw;
+            }
+
+            .error-message {
+                margin-top: 18px;
+                font-size: 13px;
+            }
+
+            .error-navigation {
+                padding: 22px 20px;
+            }
+
+            .error-navigation a {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body class="error-page">
+
+    <!-- Central SVG background and 404 composition -->
+    <main class="error-panel">
+
+        <img
+            src="images/404/404_Background.svg"
+            alt=""
+            class="error-background"
+        >
+
+        <div class="error-container">
+
+            <div class="error-link">
+
+                <span class="error-number">4</span>
+
+                <img
+                    src="images/Logo_THC/Logo.svg"
+                    alt=""
+                    class="error-logo"
+                >
+
+                <span class="error-number">4</span>
+
+            </div>
+
+            <p class="error-message">
+                This site is still rendering...
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Navigation on the white background -->
+    <nav class="error-navigation">
+
+        <a href="index.html" class="back-home">
+            <span class="navigation-arrow">←</span>
+            Back to Homepage
+        </a>
+
+        <a href="index.html" class="back-last" id="back-last">
+            Back to last page
+            <span class="navigation-arrow">→</span>
+        </a>
+
+    </nav>
+
+    <script>
+        // Return to the previous page if it belongs to this website.
+        // Otherwise, keep the homepage as the fallback.
+
+        const lastPageLink = document.getElementById("back-last");
+        const siteRoot = new URL(
+            "/website.github.io/",
+            window.location.origin
+        );
+
+        const previousPage = document.referrer;
+
+        if (previousPage) {
+            try {
+                const previousURL = new URL(previousPage);
+
+                if (
+                    previousURL.origin === window.location.origin &&
+                    previousURL.pathname.startsWith(siteRoot.pathname)
+                ) {
+                    lastPageLink.href = previousURL.href;
+                }
+            } catch (error) {
+                console.warn("Could not determine previous page:", error);
+            }
+        }
+    </script>
+
+</body>
+</html>
